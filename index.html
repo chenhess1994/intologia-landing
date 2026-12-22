@@ -322,6 +322,8 @@ body:has(dialog[open]){overflow:hidden}
 .mix h4{font:500 clamp(25px,2.600vw,30px)/1.25 var(--head);color:var(--gold)}
 .mix p{font-size:20px;color:#fdf4e6;margin-top:4px;text-wrap:pretty}
 @media(min-width:760px){.mix{grid-template-columns:1fr 1fr;gap:30px 48px;margin-top:26px}.mix li+li{margin-top:0}}
+.again{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 12px;color:#ffe3ae;font-weight:700;font-size:clamp(21px,2.200vw,25px);text-shadow:0 0 22px #efb76899}
+.again::before,.again::after{content:"";width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,#0000,#e2ab63)}.again::before{transform:scaleX(-1)}[dir=rtl] .again::before{transform:none}[dir=rtl] .again::after{transform:scaleX(-1)}
 .hc .first{background:#ffe08a!important;color:#000!important}
 /* הודעת עוגיות */
 .ck{position:fixed;z-index:21;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:760px;margin-inline:auto;padding:16px 18px;border-radius:22px;background:#fdf6ea;color:#2b1d12;box-shadow:0 0 0 2px #dcae6c,0 18px 50px #000c;display:grid;gap:12px}
@@ -367,6 +369,7 @@ body:has(dialog[open]){overflow:hidden}
 <section id="b">
   <h2 class="ask1">איפה זה נתקע אצל רוב האנשים?</h2>
   <ul class="stuck"><li>קולטת, אבל לא יודעת מה לעשות עם מה שאת קולטת</li><li>לומדת כלי אחד, ואז עוד כלי, בלי שום חיבור ביניהם</li><li>יודעת לקרוא, אבל לא יודעת לעבוד עם אדם מולך</li><li>יש כישרון, ואין עסק</li></ul>
+  <p class="again">לראשונה בישראל</p>
   <h2>זה לא עוד קורס</h2>
   <div class="rule"></div>
   <h3 class="one">היתרונות</h3>
@@ -393,6 +396,7 @@ body:has(dialog[open]){overflow:hidden}
 
 <!-- שלב ג': איך זה קורה ומה מקבלים -->
 <section id="c">
+  <p class="again">לראשונה בישראל</p>
   <h2>הדרך שלך, שלב אחרי שלב</h2>
   <div class="rule"></div>
   <p class="lead">ההכשרה בנויה כמסע אחד: מהקליטה הפנימית שלך, דרך הכלים, ועד מקצוע ועסק.</p>
@@ -479,6 +483,7 @@ body:has(dialog[open]){overflow:hidden}
 <!-- הטופס -->
 <section id="f">
   <svg class="sun" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="210" opacity="0.55"/><circle cx="500" cy="500" r="285" opacity="0.4"/><circle cx="500" cy="500" r="365" opacity="0.27"/><circle cx="500" cy="500" r="450" opacity="0.16"/></svg>
+  <p class="again">לראשונה בישראל</p>
   <h2>בואי נבדוק אם זה הזמן שלך</h2>
   <p class="lead">הצעד הראשון לקריירה מתחיל כאן.</p>
   <form id="ask">
