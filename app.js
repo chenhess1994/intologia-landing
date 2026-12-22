@@ -5,13 +5,13 @@ document.getElementById('ask').addEventListener('submit',e=>{
   const name=e.target.elements.name.value.trim(),a=document.createElement('a');
   a.href='https://wa.me/972548833813?text='+encodeURIComponent('אינטולוגיה: אני רוצה לבדוק התאמה\n'+name);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
 });
-// טיימר ההרשמה: סופר עד סוף 15 בינואר 2027 לפי שעון ישראל, ואז נעלם
+// טיימר ההרשמה: סופר עד המועד שב-END לפי שעון ישראל, ואז נעלם
 const timer=document.getElementById('timer'),END=Date.parse('2027-01-16T00:00:00+02:00');
 const tick=()=>{const left=Math.floor((END-Date.now())/1000);
   if(left<=0){timer.hidden=true;clearInterval(beat);return}
   const v={d:Math.floor(left/86400),h:Math.floor(left/3600)%24,m:Math.floor(left/60)%60,s:left%60};
   timer.querySelectorAll('b').forEach(b=>{const x=String(v[b.dataset.u]);if(b.textContent!==x)b.textContent=x});
-  timer.querySelector('.clock').hidden=false};
+  timer.querySelector('.clock').hidden=false;document.getElementById('more').hidden=false};
 const beat=setInterval(tick,1000);tick();
 // הניצוץ נוסע על האינסוף, וכל תחום נדלק בתורו
 const all=q=>[...document.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
