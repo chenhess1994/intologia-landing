@@ -332,6 +332,10 @@ body:has(dialog[open]){overflow:hidden}
 .follow .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}.follow .ig svg{width:18px;height:18px}
 @media(min-width:900px){#a .txt{padding-inline-start:max(100px,6vw)!important;padding-block:18px}#a .txt .rule{margin-block:14px}#a .txt dl{margin-block:16px}#a .txt .open{margin-block:6px}#a .txt h1{line-height:1.05}
 .follow{margin:14px 0 0;gap:8px 12px}.follow a{min-height:48px}}
+.forme{list-style:none;padding:0;display:grid;gap:14px;max-width:460px;margin:26px auto 0;text-align:start}
+.forme li{padding:4px 0;padding-inline-start:20px;border-inline-start:3px solid #e2ab63;font-size:21px;line-height:1.5;color:#fdf4e6;text-wrap:pretty}
+.turn{font:500 clamp(25px,2.600vw,31px)/1.35 var(--head);color:#fdf4e6;margin:28px auto 26px}.turn b{font-weight:500;color:var(--gold)}
+@media(min-width:900px){.forme{grid-template-columns:1fr 1fr;gap:40px;max-width:860px}}
 .hc .first{background:#ffe08a!important;color:#000!important}
 /* הודעת עוגיות */
 .ck{position:fixed;z-index:21;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:760px;margin-inline:auto;padding:16px 18px;border-radius:22px;background:#fdf6ea;color:#2b1d12;box-shadow:0 0 0 2px #dcae6c,0 18px 50px #000c;display:grid;gap:12px}
@@ -497,6 +501,8 @@ body:has(dialog[open]){overflow:hidden}
   <p class="again">לראשונה בישראל</p>
   <h2>בואי נבדוק אם זה הזמן שלך</h2>
   <p class="lead">הצעד הראשון לקריירה מתחיל כאן.</p>
+  <ul class="forme"><li>את כבר מטפלת או עוסקת בתחום, ורוצה להרחיב את זה ולהצליח בזה</li><li>את במקום נמוך כרגע, ורוצה להבין יותר את המקום הרוחני</li></ul>
+  <p class="turn">כבר ליוויתי יותר מ־1,000 נשים.<br><b>עכשיו תורך.</b></p>
   <form id="ask">
     <label for="name">שם מלא</label>
     <input id="name" name="name" type="text" autocomplete="name" maxlength="60" pattern=".*\S.*" required>
