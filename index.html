@@ -316,10 +316,13 @@ body:has(dialog[open]){overflow:hidden}
 /* לראשונה בישראל */
 .first{display:inline-block;padding:7px 22px;border-radius:99px;background:linear-gradient(100deg,#fbe3b4,#e0a65a);color:#241608;font-weight:700;font-size:20px;box-shadow:0 0 34px -6px #efb768;margin-bottom:10px}
 .one{font:500 clamp(27px,3.200vw,38px)/1.25 var(--head);color:#fdf4e6;text-wrap:balance}
-.mix{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px auto 26px;max-width:940px}
-.mix li{display:grid;place-items:center;min-height:82px;padding:12px;border-radius:22px;background:linear-gradient(120deg,#fbe3b4,#e2ab63);color:#241608;font:500 clamp(22px,2.300vw,27px)/1.2 var(--head);text-wrap:balance}
-@media(min-width:760px){.mix{grid-template-columns:repeat(4,1fr);gap:16px}.mix li{min-height:104px}}
-.hc .mix li,.hc .first{background:#ffe08a!important;color:#000!important}
+.mix{list-style:none;padding:0;display:grid;margin:14px auto 30px;max-width:940px;text-align:start}
+.mix li{padding:4px 0;padding-inline-start:22px;border-inline-start:3px solid #e2ab63}
+.mix li+li{margin-top:16px}
+.mix h4{font:500 clamp(25px,2.600vw,30px)/1.25 var(--head);color:var(--gold)}
+.mix p{font-size:20px;color:#fdf4e6;margin-top:4px;text-wrap:pretty}
+@media(min-width:760px){.mix{grid-template-columns:1fr 1fr;gap:30px 48px;margin-top:26px}.mix li+li{margin-top:0}}
+.hc .first{background:#ffe08a!important;color:#000!important}
 /* הודעת עוגיות */
 .ck{position:fixed;z-index:21;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:760px;margin-inline:auto;padding:16px 18px;border-radius:22px;background:#fdf6ea;color:#2b1d12;box-shadow:0 0 0 2px #dcae6c,0 18px 50px #000c;display:grid;gap:12px}
 .ck[hidden]{display:none}.ck p{font-size:18px;line-height:1.45}.ck a{color:#7a4510;font-weight:700;text-underline-offset:3px;white-space:nowrap}
@@ -366,8 +369,8 @@ body:has(dialog[open]){overflow:hidden}
   <ul class="stuck"><li>קולטת, אבל לא יודעת מה לעשות עם מה שאת קולטת</li><li>לומדת כלי אחד, ואז עוד כלי, בלי שום חיבור ביניהם</li><li>יודעת לקרוא, אבל לא יודעת לעבוד עם אדם מולך</li><li>יש כישרון, ואין עסק</li></ul>
   <h2>זה לא עוד קורס</h2>
   <div class="rule"></div>
-  <p class="one">משלבים את הכול בהכשרה אחת</p>
-  <ul class="mix"><li>כל הכלים יחד</li><li>ליווי צמוד</li><li>זמן קצר</li><li>כל המעטפת</li></ul>
+  <h3 class="one">היתרונות</h3>
+  <ul class="mix"><li><h4>כל הכלים יחד</h4><p>אני מלמדת את כל הכלים ביחד, לא רק אחד.</p></li><li><h4>ליווי צמוד</h4><p>לא רק במסגרת השעות של הקורס. יש קבוצת וואטסאפ נפרדת שבה מתרגלים.</p></li><li><h4>זמן קצר</h4><p>לא שנה ולא שנתיים.</p></li><li><h4>יוצאים עם עסק</h4><p>יוצאים ממש עם הבנה מה לעשות, ועם פיתוח עצמי.</p></li></ul>
   <p class="lead">הכשרה שמחברת עולמות, ומלווה אותך מהצעד הראשון ועד בניית העסק.</p>
   <h2 class="syl">הסילבוס</h2>
   <p class="lead">שבעה תחומי לימוד שמתחברים להסתכלות אחת.</p>
