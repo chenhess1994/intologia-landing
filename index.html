@@ -66,7 +66,6 @@ h3{font:500 23px/1.2 var(--head)}
 .all .ic{width:50px;height:50px;padding:12px;border-radius:50%;border:1.5px solid #b98a4e;color:#f3cd90}
 .all h3{color:var(--gold)}.all p{color:var(--soft);margin-top:3px;line-height:1.45;text-wrap:pretty}
 .all .on{background:linear-gradient(150deg,#5a3e2a,#2a1e1e);border-color:#dba65b;box-shadow:0 20px 44px -24px #efb76899}.all .on .ic{background:radial-gradient(circle at 35% 30%,#fff3d3,#efc583 60%,#cb924e);color:#2b1808}
-.lotus{display:block;width:min(300px,74vw);height:auto;margin-top:36px!important;margin-bottom:-34px!important;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 35%,#0000 96%);mask:radial-gradient(closest-side,#000 35%,#0000 96%)}
 .hook{font:500 clamp(23px,2.200vw,29px)/1.3 var(--head);color:#fdebc6;text-wrap:balance;margin-block:10px}
 #b .ask1{text-wrap:balance}
 .stuck{list-style:none;padding:0;display:grid;gap:12px;margin:28px auto clamp(64px,8vw,104px);max-width:900px}
@@ -249,7 +248,6 @@ body:has(dialog[open]){overflow:hidden}
   .halo ellipse:nth-child(n+2){animation:orbit 38s linear infinite}.halo ellipse:nth-child(3){animation-duration:52s;animation-direction:reverse}
   .sun circle{animation:rays 7s ease-in-out infinite;transform-origin:500px 500px}.sun :nth-child(2){animation-delay:-1.700s}.sun :nth-child(3){animation-delay:-3.400s}.sun :nth-child(4){animation-delay:-5.100s}
   .star{animation:twinkle 5s ease-in-out infinite}
-  .lotus{animation:float 7s ease-in-out infinite}
   .trail path{stroke-dasharray:1300;animation:draw 2.600s .5s cubic-bezier(.4,0,.2,1) backwards}
   .veil{opacity:0;transform:translateY(26px)}.veil.in{opacity:1;transform:none;transition:opacity 1s,transform 1.100s cubic-bezier(.2,.7,.2,1)}
   .veil.rule{transform:scaleX(0)}.veil.rule.in{transform:none}
@@ -337,6 +335,17 @@ body:has(dialog[open]){overflow:hidden}
 .turn{font:500 clamp(25px,2.600vw,31px)/1.35 var(--head);color:#fdf4e6;margin:28px auto 26px}.turn b{font-weight:500;color:var(--gold)}
 @media(min-width:900px){.forme{grid-template-columns:1fr 1fr;gap:40px;max-width:860px}}
 .facts .full{color:#ffe3ae;font-weight:700}
+.moons{display:block;width:100%;max-width:760px!important;height:auto;margin-top:34px!important;margin-bottom:26px!important;overflow:visible}
+.timer{width:fit-content;max-width:100%;margin:0 auto 20px;padding:14px 18px 16px;border:1.5px solid #e2ab63;border-radius:24px;background:#1b1418d9;text-align:center;box-shadow:0 0 40px -14px #efb768}
+.timer p{font-size:20px;font-weight:700;color:#ffe3ae}
+.clock{display:flex;justify-content:center;gap:8px;margin-top:10px}.clock[hidden],.timer[hidden]{display:none}
+.clock span{display:grid;justify-items:center;min-width:66px;padding:8px 6px 6px;border-radius:14px;background:linear-gradient(#4a3325,#2c1f1a);font-size:18px;line-height:1.2;color:#fdf4e6}
+.clock b{font:500 34px/1.05 var(--head);color:#fdebc6;font-variant-numeric:tabular-nums}
+.still .clock .sec{display:none}.hc .timer,.hc .clock span{background:#000!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){.clock .sec{display:none}}
+@media(min-width:900px){.timer{margin:0 0 10px;padding:9px 16px 11px;display:inline-flex;align-items:center;gap:16px}.clock{margin:0}.clock span{min-width:58px;padding:5px 4px}.clock b{font-size:28px}.timer p{max-width:150px;text-align:start;line-height:1.3}}
+@media(prefers-reduced-motion:no-preference){.ph{animation:wax 9s calc(var(--m)*.7s) ease-in-out infinite both}}
+@keyframes wax{0%{opacity:.22}12%,78%{opacity:1}100%{opacity:.22}}
 .hc .first{background:#ffe08a!important;color:#000!important}
 /* הודעת עוגיות */
 .ck{position:fixed;z-index:21;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:760px;margin-inline:auto;padding:16px 18px;border-radius:22px;background:#fdf6ea;color:#2b1d12;box-shadow:0 0 0 2px #dcae6c,0 18px 50px #000c;display:grid;gap:12px}
@@ -365,6 +374,8 @@ body:has(dialog[open]){overflow:hidden}
     </svg>
   </div>
   <div class="txt">
+    <div class="timer" id="timer"><p>ההרשמה פתוחה עד 15 בינואר</p>
+      <div class="clock" role="timer" hidden><span><b data-u="d">0</b>ימים</span><span><b data-u="h">0</b>שעות</span><span><b data-u="m">0</b>דקות</span><span class="sec"><b data-u="s">0</b>שניות</span></div></div>
     <p class="first">לראשונה בישראל</p>
     <h1>אינטולוגיה</h1>
     <p class="hook">חולמת להפוך את האינטואיציה שלך למקצוע ולעסק משלך?</p>
@@ -401,7 +412,7 @@ body:has(dialog[open]){overflow:hidden}
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19c-4 0-8-3-9-7 3 0 5 1 6 2-1-3 0-7 3-10 3 3 4 7 3 10 1-1 3-2 6-2-1 4-5 7-9 7z"/></svg><div><h3>אנרגיה, צ'אקרות וריפוי</h3></div></li>
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><div><h3>תודעה ועבודה עצמית</h3></div></li>
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 5-9 11L3 9zM3 9h18M9 9l3 11 3-11-3-5z"/></svg><div><h3>יישום מקצועי ועסקי</h3></div></li></ul>
-  <img class="lotus" src="lotus.webp" width="580" height="520" alt="">
+  <svg class="moons" viewBox="0 0 1000 180" aria-hidden="true"><defs><radialGradient id="mg" cx=".62" cy=".35" r=".8"><stop stop-color="#fff8e6"/><stop offset=".5" stop-color="#f6d79a"/><stop offset="1" stop-color="#d59a4e"/></radialGradient><radialGradient id="mh"><stop offset=".55" stop-color="#efb768" stop-opacity=".5"/><stop offset="1" stop-color="#efb768" stop-opacity="0"/></radialGradient></defs><g transform="translate(920 104)"><circle r="66" fill="url(#mh)" class="ph" style="--m:0"/><circle r="44" fill="#1b1418" stroke="#8a673f" stroke-width="1.5"/><g class="ph" style="--m:0"><clipPath id="mc0"><path d="M0-44A44 44 0 0 1 0 44A37.1 44 0 0 0 0-44z"/></clipPath><path d="M0-44A44 44 0 0 1 0 44A37.1 44 0 0 0 0-44z" fill="url(#mg)"/><g clip-path="url(#mc0)"><g fill="#a8702f" opacity=".3"><circle cx="14" cy="-16" r="9"/><circle cx="24" cy="10" r="6"/><circle cx="6" cy="22" r="8"/><circle cx="-18" cy="-6" r="10"/><circle cx="-12" cy="26" r="5"/></g></g></g></g><g transform="translate(780 86)"><circle r="66" fill="url(#mh)" class="ph" style="--m:1"/><circle r="44" fill="#1b1418" stroke="#8a673f" stroke-width="1.5"/><g class="ph" style="--m:1"><clipPath id="mc1"><path d="M0-44A44 44 0 0 1 0 44A24.5 44 0 0 0 0-44z"/></clipPath><path d="M0-44A44 44 0 0 1 0 44A24.5 44 0 0 0 0-44z" fill="url(#mg)"/><g clip-path="url(#mc1)"><g fill="#a8702f" opacity=".3"><circle cx="14" cy="-16" r="9"/><circle cx="24" cy="10" r="6"/><circle cx="6" cy="22" r="8"/><circle cx="-18" cy="-6" r="10"/><circle cx="-12" cy="26" r="5"/></g></g></g></g><g transform="translate(640 74)"><circle r="66" fill="url(#mh)" class="ph" style="--m:2"/><circle r="44" fill="#1b1418" stroke="#8a673f" stroke-width="1.5"/><g class="ph" style="--m:2"><clipPath id="mc2"><path d="M0-44A44 44 0 0 1 0 44A11.9 44 0 0 0 0-44z"/></clipPath><path d="M0-44A44 44 0 0 1 0 44A11.9 44 0 0 0 0-44z" fill="url(#mg)"/><g clip-path="url(#mc2)"><g fill="#a8702f" opacity=".3"><circle cx="14" cy="-16" r="9"/><circle cx="24" cy="10" r="6"/><circle cx="6" cy="22" r="8"/><circle cx="-18" cy="-6" r="10"/><circle cx="-12" cy="26" r="5"/></g></g></g></g><g transform="translate(500 70)"><circle r="66" fill="url(#mh)" class="ph" style="--m:3"/><circle r="44" fill="#1b1418" stroke="#8a673f" stroke-width="1.5"/><g class="ph" style="--m:3"><clipPath id="mc3"><path d="M0-44A44 44 0 0 1 0 44A0.6 44 0 0 1 0-44z"/></clipPath><path d="M0-44A44 44 0 0 1 0 44A0.6 44 0 0 1 0-44z" fill="url(#mg)"/><g clip-path="url(#mc3)"><g fill="#a8702f" opacity=".3"><circle cx="14" cy="-16" r="9"/><circle cx="24" cy="10" r="6"/><circle cx="6" cy="22" r="8"/><circle cx="-18" cy="-6" r="10"/><circle cx="-12" cy="26" r="5"/></g></g></g></g><g transform="translate(360 74)"><circle r="66" fill="url(#mh)" class="ph" style="--m:4"/><circle r="44" fill="#1b1418" stroke="#8a673f" stroke-width="1.5"/><g class="ph" style="--m:4"><clipPath id="mc4"><path d="M0-44A44 44 0 0 1 0 44A13.2 44 0 0 1 0-44z"/></clipPath><path d="M0-44A44 44 0 0 1 0 44A13.2 44 0 0 1 0-44z" fill="url(#mg)"/><g clip-path="url(#mc4)"><g fill="#a8702f" opacity=".3"><circle cx="14" cy="-16" r="9"/><circle cx="24" cy="10" r="6"/><circle cx="6" cy="22" r="8"/><circle cx="-18" cy="-6" r="10"/><circle cx="-12" cy="26" r="5"/></g></g></g></g><g transform="translate(220 86)"><circle r="66" fill="url(#mh)" class="ph" style="--m:5"/><circle r="44" fill="#1b1418" stroke="#8a673f" stroke-width="1.5"/><g class="ph" style="--m:5"><clipPath id="mc5"><path d="M0-44A44 44 0 0 1 0 44A25.8 44 0 0 1 0-44z"/></clipPath><path d="M0-44A44 44 0 0 1 0 44A25.8 44 0 0 1 0-44z" fill="url(#mg)"/><g clip-path="url(#mc5)"><g fill="#a8702f" opacity=".3"><circle cx="14" cy="-16" r="9"/><circle cx="24" cy="10" r="6"/><circle cx="6" cy="22" r="8"/><circle cx="-18" cy="-6" r="10"/><circle cx="-12" cy="26" r="5"/></g></g></g></g><g transform="translate(80 104)"><circle r="66" fill="url(#mh)" class="ph" style="--m:6"/><circle r="44" fill="#1b1418" stroke="#8a673f" stroke-width="1.5"/><g class="ph" style="--m:6"><clipPath id="mc6"><circle r="44"/></clipPath><circle r="44" fill="url(#mg)"/><g clip-path="url(#mc6)"><g fill="#a8702f" opacity=".3"><circle cx="14" cy="-16" r="9"/><circle cx="24" cy="10" r="6"/><circle cx="6" cy="22" r="8"/><circle cx="-18" cy="-6" r="10"/><circle cx="-12" cy="26" r="5"/></g></g></g></g></svg>
   <ul class="facts">
     <li><b>15 מפגשים</b>בימי שישי, <bdi>09:00–13:00</bdi></li>
     <li><b>3.5 חודשים</b>לימוד היברידי</li>
